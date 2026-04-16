@@ -1,87 +1,82 @@
-GoFit streamlines the entire gym membership process. It supports two user roles:
+# MVCDEMOPROJECT
 
-Admin
+DEMO Project IN ASP.NET MVC For Beginners
 
-System User
+Project Name: - GYMONE
 
-Each role has distinct permissions and responsibilities for managing members, plans, and reports.
+I had provided entire GYMONE project to download with Sql server Script which
+contains tables and store procedures which are used.
+Please read Text files ReadMe_First.txt file first.
+In this Application there are 2 Types of Users one will be Admin and other will be System
+User.
 
-👥 System User Workflow
-The System User handles all day-to-day gym operations:
+Project System User Process:-
 
-Registers new members and selects their preferred scheme (e.g., Gym + Cardio or Gym only).
+This project aims complete on GYM process. The Process starts with Membership when
+Member is newly joining GYM he is been registered in GYM Software by System User
+while registering he will ask to Member for which type of Scheme he will like to take
+(GYM+CARDIO OR GYM) and for how much period he will be joining GYM (Quarterly,
+Half Yearly, Yearly) According to this the Fees of GYM will be decided. After registering
+The Member is given a Receipt and Declaration form. the Receipt is sign be System User
+and Declaration form is been sign by Member who is joining the GYM along with this
+Member is told to provide legal Document proof of Address and Photo Identity. Now the
+Member can use GYM facilities till Period has paid for Services after completion of service
+he need to renew Membership it from System User for next Period ( Quarterly , Half Yearly ,
+Yearly) and pay Fee to System User for that Period.
+The System user also has a Rights to check How much Amount has been Collected this
+month by seeing Month wise (Month wise Report Download) Report and if he want to check
+how much Amount has been collected this year than he can view Year wise Report (Year
+wise Report Download) and Finally he can also check which user renewal is upcoming to
+notify him about his renewal of Membership by viewing renewal Report.
 
-Chooses membership duration — Quarterly, Half-Yearly, or Yearly — which determines the fee.
+Admin System User Process:-
 
-Issues a receipt and declaration form upon registration.
+The Role of Admin is to Create and Delete System User and also assign roles (Admin ,
+System User ) to them . He also has rights for Adding Scheme ( GYM+CARDIO OR GYM
+etc ) and Plan ( Quarterly , Half Yearly , Yearly) he can view All Reports Month wise
+collection Report and Year wise collection Report , Renewal Report according to this he can
+plan scheme for getting more Member to his GYM.
 
-Collects member documents (address proof and photo ID).
 
-Manages renewals when memberships expire.
+Database Part
+-------------------------------------------
+1) First thing to do is Create Database with Name :- GYMONEDBMVC .
 
-Generates reports:
+2) After Creating Database now make changes ConnectionStrings in Web.Config
 
-Monthly Collection Report
+  Change this connectionStrings your Own Data Source and Sql UserName and Password.
 
-Yearly Collection Report
+  <connectionStrings>
+    <add name="Mystring" connectionString="Data Source=sai-pc;Database=GYMONEDBMVC;UID=sa;Password=Pass$123" providerName="System.Data.SqlClient" />
+  </connectionStrings>
 
-Renewal Report to track upcoming renewals.
+3) After making changes in connectionStrings Now Run this Project and it will create Simple Member ship Table.
 
-🛠️ Admin Workflow
-The Admin oversees the entire system:
+1. Users
+2. webpages_Membership
+3. webpages_OAuthMembership
+4. webpages_Roles
+5. webpages_UsersInRoles
 
-Creates and deletes System Users.
+4) After that now Run Script GYMONEDBMVC.sql Script .
 
-Assigns roles (Admin or System User).
+If you Get Error just try to remove it the Error " will Table already Exits of Membership " just Remove Creating tables Script for Below listed tables 
 
-Adds new Schemes and Plans.
+1. Users
+2. webpages_Membership
+3. webpages_OAuthMembership
+4. webpages_Roles
+5. webpages_UsersInRoles
 
-Reviews all reports:
+And don't remove Insert Script of this Tables.
 
-Monthly and yearly collections.
+5) Login Details
+  
+ 1) Admin 
+       UserID : Admin 
+       Password : 123456
 
-Renewal summaries.
+  2) System User
+      UserID : User
+       Password : 123456
 
-Uses insights from reports to plan new offers and attract more members.
-
-🗄️ Database Setup
-Create Database:  
-Name it GOFITDBMVC.
-
-Update Connection String in Web.config:
-
-xml
-<connectionStrings>
-  <add name="Mystring" 
-       connectionString="Data Source=sai-pc;Database=GOFITDBMVC;UID=sa;Password=Pass$123" 
-       providerName="System.Data.SqlClient" />
-</connectionStrings>
-Run the Project:  
-This will automatically create basic membership tables:
-
-Users
-
-webpages_Membership
-
-webpages_OAuthMembership
-
-webpages_Roles
-
-webpages_UsersInRoles
-
-Execute the SQL Script:  
-Run GOFITDBMVC.sql to populate the database.
-If you encounter an error about existing membership tables, remove the CREATE TABLE statements for those tables but keep the INSERT statements.
-
-🔐 Login Credentials
-Admin
-
-Username: Admin
-
-Password: 123456
-
-System User
-
-Username: User
-
-Password: 123456
